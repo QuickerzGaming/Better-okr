@@ -10,12 +10,12 @@
 
 // 1) Firebase  →  console.firebase.google.com → Projectinstellingen → "Jouw apps" → Web-app
 export const firebaseConfig = {
-  apiKey: "PLAK_HIER_JE_API_KEY",
-  authDomain: "PLAK_HIER.firebaseapp.com",
-  projectId: "PLAK_HIER",
-  storageBucket: "PLAK_HIER.appspot.com",
-  messagingSenderId: "PLAK_HIER",
-  appId: "PLAK_HIER"
+  apiKey: "AIzaSyCZPNoa6472SujHqtWfwy0vTI1wnqEZ0Wo",
+  authDomain: "better-okr.firebaseapp.com",
+  projectId: "better-okr",
+  storageBucket: "better-okr.firebasestorage.app",
+  messagingSenderId: "205539421444",
+  appId: "1:205539421444:web:62c1b91ac540946ec13451"
 };
 
 // 2) Cloudinary (gratis, voor plaatjes en bestanden)  →  zie README stap 4
