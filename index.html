@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="theme-color" content="#0f766e"/>
+<title>KKK Chat</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧊%3C/text%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div id="boot" class="screen center"><div class="boot-logo">🧊</div></div>
+
+<!-- Verschijnt als js/config.js nog niet is ingevuld -->
+<section id="setup" class="screen center" hidden>
+  <div class="card">
+    <div class="brand big"><span class="cube">🧊</span> KKK Chat</div>
+    <h1>Bijna klaar!</h1>
+    <p>De site draait, maar <code>js/config.js</code> is nog niet ingevuld met je Firebase-gegevens.</p>
+    <p>Volg de stappen in <strong>README.md</strong> (kost niks, geen creditcard nodig) en plak je gegevens in <code>js/config.js</code>.</p>
+  </div>
+</section>
+
+<!-- Inloggen / account maken -->
+<section id="auth" class="screen center" hidden>
+  <div class="card">
+    <div class="brand big"><span class="cube">🧊</span> KKK Chat</div>
+    <p class="muted">Chat met je vrienden. Alleen een gebruikersnaam en wachtwoord, geen e-mail nodig.</p>
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" id="mode-login" class="seg-btn active">Inloggen</button>
+      <button type="button" role="tab" id="mode-signup" class="seg-btn">Account maken</button>
+    </div>
+    <form id="auth-form" novalidate>
+      <label class="field">
+        <span>Gebruikersnaam</span>
+        <input id="auth-user" class="input" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" placeholder="bijv. sam_01" required/>
+      </label>
+      <label class="field">
+        <span>Wachtwoord</span>
+        <input id="auth-pass" class="input" type="password" autocomplete="current-password" placeholder="minstens 6 tekens" required/>
+      </label>
+      <label class="field" id="pass2-row" hidden>
+        <span>Wachtwoord nogmaals</span>
+        <input id="auth-pass2" class="input" type="password" autocomplete="new-password" placeholder="nog een keer"/>
+      </label>
+      <button id="auth-submit" class="btn primary wide" type="submit">Inloggen</button>
+      <p id="auth-msg" class="msg-line" role="alert" hidden></p>
+      <p id="auth-hint" class="tiny muted" hidden>Let op: zonder e-mail kun je je wachtwoord <strong>niet</strong> laten resetten. Onthoud het goed.</p>
+    </form>
+  </div>
+</section>
+
+<!-- De app -->
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <header class="side-head">
+      <div class="brand"><span class="cube">🧊</span> KKK Chat</div>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="Instellingen" title="Instellingen">⚙️</button>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-chats" class="tab active">Chats <span id="dot-chats" class="dot" hidden></span></button>
+      <button type="button" role="tab" id="tab-friends" class="tab">Vrienden <span id="badge-friends" class="badge" hidden>0</span></button>
+    </nav>
+
+    <section id="pane-chats" class="pane">
+      <div class="pane-bar"><button id="btn-new-group" class="btn soft wide" type="button">＋ Nieuwe groep</button></div>
+      <div id="chat-list" class="list scroll"></div>
+    </section>
+
+    <section id="pane-friends" class="pane" hidden>
+      <form id="friend-form" class="pane-bar" autocomplete="off">
+        <div class="row">
+          <input id="friend-input" class="input" type="text" placeholder="Voeg vriend toe via gebruikersnaam" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="21" aria-label="Gebruikersnaam van je vriend"/>
+          <button id="friend-submit" class="btn primary" type="submit">Toevoegen</button>
+        </div>
+        <p id="friend-msg" class="msg-line" role="status" hidden></p>
+      </form>
+      <div id="friends-body" class="list scroll"></div>
+    </section>
+
+    <footer class="userbar" id="userbar"></footer>
+  </aside>
+
+  <main class="main" id="main"></main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="lightbox" hidden>
+  <img id="lightbox-img" alt=""/>
+  <a id="lightbox-open" target="_blank" rel="noopener noreferrer">Origineel openen ↗</a>
+</div>
+<input type="file" id="file-input" multiple hidden/>
+
+<script type="module" src="js/app.js"></script>
+<script>
+  // Vangnet: blijft de site hangen op het laadscherm (geen internet of een fout in js/config.js), toon dan een uitleg.
+  setTimeout(function () {
+    var b = document.getElementById('boot');
+    if (b && !b.hidden) b.innerHTML = '<div class="card"><h1>Laden lukt niet</h1><p class="muted">Check je internetverbinding en of <code>js/config.js</code> goed is ingevuld. Ververs daarna de pagina.</p></div>';
+  }, 12000);
+</script>
+</body>
+</html>
